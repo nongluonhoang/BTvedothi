@@ -1,0 +1,46 @@
+import matplotlib.pyplot as plt
+import networkx as nx
+
+# Tạo đồ thị
+G = nx.Graph()
+
+# Thêm các đỉnh
+nodes = ['a','b','c','d','e','f','g','h']
+G.add_nodes_from(nodes)
+
+# Thêm các cạnh
+edges = [
+    ('a','b'), ('a','c'), ('a','e'), ('a','g'),
+    ('b','d'), ('b','f'), ('b','h'),
+    ('c','d'), ('c','e'), ('c','f'),
+    ('d','e'), ('d','f'),
+    ('e','f'),
+    ('e','g'), ('f','h')
+]
+G.add_edges_from(edges)
+
+# Chỉnh tọa độ thủ công cho cân đối
+pos = {
+    'a': (-1.5, 1.5),
+    'b': ( 1.5, 1.5),
+    'c': (-0.5, 0.7),
+    'd': ( 0.5, 0.7),
+    'e': (-0.5,-0.3),
+    'f': ( 0.5,-0.3),
+    'g': (-1.5,-1.1),
+    'h': ( 1.5,-1.1)
+}
+
+# Vẽ đồ thị
+plt.figure(figsize=(6,6))
+nx.draw(
+    G, pos,
+    with_labels=True,
+    node_size=1200,
+    node_color='white',
+    edgecolors='black',
+    font_size=12,
+    width=1
+)
+plt.axis('equal')
+plt.show()
